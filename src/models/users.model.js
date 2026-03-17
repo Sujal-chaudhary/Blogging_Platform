@@ -1,6 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import {Post} from './post.model.js'
-import { Follow } from "./follow.model.js";
+import bcrypt from 'bcrypt'
+import jwt from "jsonwebtoken"
 
 const userSchema = new Schema(
     {
@@ -29,6 +29,12 @@ const userSchema = new Schema(
     bio:{
         type:String
     },
+    bookmark:[
+      {
+         type: Schema.Types.ObjectId,
+         ref: "Post"
+      }
+    ],
     avatar: {
         type: String, // cloudinary url
         required: true,
@@ -39,25 +45,11 @@ const userSchema = new Schema(
      },
      refreshToken:{
         type: String
-     },
-     postCount:{
-        type:Schema.Types.ObjectId,
-        ref:"post"//blogs
-     },
-     followersCount:{
-      type: Schema.Types.ObjectId,
-      ref:"follow"
-     },
-     
-     followingCount:{
-      type: Schema.Types.ObjectId,
-      ref:"follow"
      }
+    
      
     // add followers,following later on.
     },{timestamps: true})
-
-    export const User = mongoose.model("User", userSchema)
 
     //Password Hashing:-
     
@@ -68,6 +60,9 @@ const userSchema = new Schema(
      next();
      
 })
+
+
+
 
 // isPasswordCorrect method:-
 
@@ -105,6 +100,9 @@ const userSchema = new Schema(
          }
    )
    }
+
+
+   export const User = mongoose.model("User", userSchema)
 
 
 

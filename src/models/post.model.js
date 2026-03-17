@@ -1,5 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
+import { User } from "./users.model.js"
 
 const postSchema = new Schema(
   {
@@ -19,11 +20,18 @@ const postSchema = new Schema(
     },
     coverImage: {
       type: String, // cloudinary Url
+      public_id:String,
     },
     views: {
       type: Number,
       required: true,
     },
+    viewedBy: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User"
+      }
+        ],
     likesCount: {
       type: Schema.Types.ObjectId,
       ref: "Like",

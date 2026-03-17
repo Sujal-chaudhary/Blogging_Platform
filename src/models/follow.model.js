@@ -12,3 +12,8 @@ const followSchema = new Schema({
 },{timestamps:true})
 
 export const Follow = mongoose.model("Follow",followSchema);
+
+/*
+foreignField: "following" => followers of this profile
+foreignField: "follower" => accounts this profile is following
+ */
